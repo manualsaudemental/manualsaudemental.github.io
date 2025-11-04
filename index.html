@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manual de Saúde Mental do Idoso</title>
+  <meta name="description" content="Guia simples e acessível sobre depressão na terceira idade: o que é, sintomas, prevenção e onde buscar ajuda. Com narração, aumento de fonte e design amigável para celular." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121a35;
+      --text: #f5f7fa;
+      --muted: #bfc7d8;
+      --brand: #ffe04d; /* amarelo Setembro Amarelo */
+      --brand-strong: #ffd100;
+      --ok: #32d583;
+      --danger: #ff6b6b;
+      --link: #7aa2ff;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --fz: 18px; /* base dinâmica para controles de fonte */
+      --lh: 1.55;
+      --focus: 3px solid #ffe04d;
+    }
+
+    /* Acesso rápido */
+    .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+    .skip-link:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;background:#000;color:#fff;padding:.6rem .8rem;border-radius:8px;z-index:9999}
+
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #0a0f24 0%, #0b1020 60%, #0e1733 100%);
+      color:var(--text); font-size:var(--fz); line-height:var(--lh);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+
+    .app{max-width:900px;margin:0 auto;padding:16px}
+
+    header{
+      position:sticky; top:0; z-index:1000; backdrop-filter:saturate(180%) blur(10px);
+      background:rgba(6,10,24,.7); border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand .logo{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:#1a1a1a;font-weight:800;box-shadow:var(--shadow)}
+    .brand .title{font-weight:800;font-size:1.05rem}
+
+    .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .btn{appearance:none;border:0;border-radius:999px;background:#1b2445;color:var(--text);
+      padding:10px 14px;font-weight:600;cursor:pointer;box-shadow:var(--shadow);
+      display:inline-flex;align-items:center;gap:8px;transition:.2s transform ease, .2s background ease;
+    }
+    .btn:focus{outline:var(--focus)}
+    .btn:hover{transform:translateY(-1px);background:#223067}
+    .btn.primary{background:var(--brand);color:#1a1a1a}
+    .btn.primary:hover{background:var(--brand-strong)}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.16)}
+
+    .hero{margin:22px 16px}
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      border:1px solid rgba(255,255,255,.12); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)
+    }
+    .card.with-icon{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+    .hero h1{font-size:1.6rem;line-height:1.25;margin:.2rem 0 0}
+    .lead{color:var(--muted);margin:.3rem 0 0}
+
+    .grid{display:grid;gap:14px;margin-top:16px}
+    @media (min-width: 760px){
+      .grid.cols-2{grid-template-columns:1fr 1fr}
+      .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    }
+
+    section{scroll-margin-top:90px;margin:26px 16px}
+    section h2{font-size:1.35rem;margin:0 0 10px}
+    section .sub{color:var(--muted);margin-top:-6px;margin-bottom:12px}
+
+    .pill{display:inline-flex;align-items:center;gap:6px;background:#1b2445;border:1px solid rgba(255,255,255,.12);padding:6px 10px;border-radius:999px;font-weight:600}
+
+    details.accordion{background:#0f1530;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px}
+    details.accordion[open]{outline:var(--focus)}
+    details summary{display:flex;gap:8px;align-items:center;list-style:none;cursor:pointer}
+    details summary::-webkit-details-marker{display:none}
+
+    .kpi{display:flex;gap:8px;align-items:center}
+    .kpi .dot{width:10px;height:10px;border-radius:50%;background:var(--ok)}
+
+    .checklist{display:grid;gap:10px}
+    .check{display:flex;gap:12px;align-items:flex-start;background:#0f1530;border:1px solid rgba(255,255,255,.1);padding:12px;border-radius:14px}
+    .check input{width:26px;height:26px;min-width:26px;accent-color:var(--brand-strong)}
+    .check label{flex:1}
+    .check small{color:var(--muted)}
+
+    .panel{background:#0f1530;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px}
+    .panel h3{margin:.2rem 0 .6rem;font-size:1.1rem}
+
+    .badge{display:inline-flex;gap:6px;align-items:center;background:#1b2445;border:1px solid rgba(255,255,255,.12);padding:4px 10px;border-radius:999px;font-weight:600}
+
+    .help-list{display:grid;gap:10px}
+    .help-card{display:flex;gap:12px;align-items:center;background:#0f1530;border:1px solid rgba(255,255,255,.1);padding:14px;border-radius:14px}
+    .help-card a{color:var(--link);text-decoration:none;font-weight:700}
+
+    footer{margin:40px 16px 80px;color:var(--muted);font-size:.95rem}
+
+    .tts-floating{position:fixed;right:16px;bottom:16px;display:flex;gap:8px;z-index:1000}
+
+    /* Aumentar áreas de toque */
+    .btn, summary, label, a{min-height:44px}
+
+    /* Preferências de movimento */
+    @media (prefers-reduced-motion: reduce){
+      * {animation:none!important;transition:none!important}
+    }
+      /* ===== Ajustes de header em telas pequenas ===== */
+    @media (max-width: 520px){
+      header{position: sticky; top: 0;}
+      .toolbar{flex-direction: column; align-items: stretch; gap: 8px; padding: max(8px, env(safe-area-inset-top)) 12px 10px}
+      .brand{justify-content: center}
+      .brand .title{font-size: 1rem; text-align:center; line-height:1.2}
+      .controls{width:100%; display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:8px}
+      .controls .btn{width:100%; justify-content:center; padding:12px}
+      .controls .btn.primary{order:-1}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header role="banner" aria-label="Topo do site">
+    <div class="toolbar app" aria-live="polite" aria-atomic="true" style="flex-direction:column; align-items:center; text-align:center; gap:8px">
+      
+      <!-- Logo da Faculdade acima -->
+      <img src="https://cdn.prod.website-files.com/655df2405bb5d917601b0758/689254ba2dc5cf8034198fdb_UNIMA_Maceio-MAGENTA%20(1).png" 
+          alt="Logo da Faculdade UNIMA Maceió" 
+          style="max-height:50px; height:auto; width:auto; max-width:140px;" />
+
+      <!-- Ícone + título abaixo -->
+      <div class="brand" style="display:flex; align-items:center; gap:10px; justify-content:center;">
+        <div class="logo" aria-hidden="true">👵🏽</div>
+        <div class="title" style="font-weight:800; font-size:1.2rem">
+          Manual do Idoso • Guia para identificar Sintomas depressivos   
+        </div>
+      </div>
+
+      <!-- Controles de acessibilidade -->
+      <div class="controls" role="group" aria-label="Controles de acessibilidade">
+        <button class="btn" id="decreaseFont" aria-label="Diminuir tamanho da letra" title="Diminuir letra">A−</button>
+        <button class="btn" id="increaseFont" aria-label="Aumentar tamanho da letra" title="Aumentar letra">A+</button>
+        <button class="btn ghost" id="toggleContrast" aria-pressed="false" aria-label="Alternar alto contraste" title="Alto contraste">Alto contraste</button>
+        <button class="btn primary" id="narrarSite" aria-label="Narrar a página inteira" title="Narrar o site">🔊 Narrar o site</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" class="app" role="main">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="card with-icon" aria-describedby="hero-desc">
+        <div style="font-size:2rem" aria-hidden="true">💛</div>
+        <div>
+          <h1>Bem-vindo! Estamos aqui para cuidar de você.</h1>
+          <p id="hero-desc" class="lead">Este guia explica, com palavras simples e figuras, o que é depressão na terceira idade, como reconhecer sinais e onde buscar ajuda. Tudo pode ser <span class="pill">🔊 narrado</span> e você pode <span class="pill">A+/A− aumentar a letra</span>.</p>
+        </div>
+      </div>
+      <div class="grid" style="margin-top:14px">
+        <a class="btn primary" href="#o-que-e" aria-label="Ir para O que é depressão">Quero aprender sobre depressão</a>
+        <button class="btn" id="ouvirSecaoIntro" aria-label="Ouvir esta introdução">▶️ Ouvir esta parte</button>
+      </div>
+    </div>
+
+    <!-- O que é depressão -->
+    <section id="o-que-e" aria-labelledby="h2-oquee">
+      <h2 id="h2-oquee">O que é depressão em idosos?</h2>
+      <p class="sub">🔍 Explicação simples, sem termos difíceis.</p>
+      <div class="grid cols-2">
+        <div class="card">
+          <p>
+            Depressão é uma <strong>doença do corpo e da mente</strong>. 
+            Em pessoas idosas, ela pode aparecer diferente: muitas vezes <strong>não há tristeza</strong> clara. 
+            Em vez disso, podem surgir <strong>falta de interesse</strong>, <strong>cansaço</strong>, <strong>dormir mal</strong> ou <strong>perda de apetite</strong>.
+          </p>
+            Existe depressão que começou antes e continua agora (início precoce) e depressão que <strong>aparece pela primeira vez na velhice</strong> (início tardio). Esta última pode vir com <strong>mais apatia e queixas físicas</strong>.
+          </p>
+          <div class="badge" aria-label="Dica importante"><span aria-hidden="true">💡</span> Sintomas podem confundir com outras doenças. Vale conversar com a família e o médico.</div>
+          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" data-read="#o-que-e">🔊 Ouvir este tópico</button>
+          </div>
+        </div>
+        <div class="card" aria-label="Figuras explicativas">
+          <figure>
+            <img 
+              src="https://metodosupera.com.br/wp-content/uploads/2022/08/comboio-social-e-a-interacao-social-do-idoso-supera-ginastica-para-o-cerebro-2.jpg" 
+              alt="Grupo de idosos interagindo e sorrindo em atividade social" 
+              style="width:100%;border-radius:12px" />
+            <figcaption class="sub">Interação social é fundamental para o bem-estar do idoso.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sintomas -->
+    <section id="sintomas" aria-labelledby="h2-sintomas">
+      <h2 id="h2-sintomas">Sintomas mais comuns</h2>
+      <p class="sub">✅ Marque o que está acontecendo. O resultado aparece no final.</p>
+
+      <!-- Filtros rápidos / grupos -->
+      <div class="grid cols-2">
+        <div class="panel" role="region" aria-label="Humor e interesse">
+          <h3>😊 Humor & interesse</h3>
+          <div class="checklist" aria-describedby="dsc-humor">
+            <p id="dsc-humor" class="sub">Em idosos pode não haver tristeza, mas falta de interesse, sono ruim, pouca esperança.</p>
+            <div class="check"><input type="checkbox" id="c1"><label for="c1">Falta de interesse nas coisas de antes</label></div>
+            <div class="check"><input type="checkbox" id="c2"><label for="c2">Dificuldade para dormir</label></div>
+            <div class="check"><input type="checkbox" id="c3"><label for="c3">Falta de esperança</label></div>
+            <div class="check"><input type="checkbox" id="c4"><label for="c4">Perda de apetite</label></div>
+            <div class="check"><input type="checkbox" id="c5"><label for="c5">Pensamentos de morte</label></div>
+            <div class="check"><input type="checkbox" id="c6"><label for="c6">Apatia / sem vontade</label></div>
+            <div class="check"><input type="checkbox" id="c7"><label for="c7">Culpa excessiva ou sentir-se inútil</label></div>
+          </div>
+        </div>
+        <div class="panel" role="region" aria-label="Sintomas do corpo">
+          <h3>🩺 Sintomas do corpo</h3>
+          <div class="checklist">
+            <div class="check"><input type="checkbox" id="c8"><label for="c8">Cansaço forte / sem energia</label></div>
+            <div class="check"><input type="checkbox" id="c9"><label for="c9">Dores (cabeça, corpo) sem causa clara</label></div>
+            <div class="check"><input type="checkbox" id="c10"><label for="c10">Queixas vagas (estômago, intestino), hipocondria</label></div>
+            <div class="check"><input type="checkbox" id="c11"><label for="c11">Perda de peso sem tentar</label></div>
+            <div class="check"><input type="checkbox" id="c12"><label for="c12">Insônia (dorme mal)</label></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid cols-2" style="margin-top:12px">
+        <div class="panel" role="region" aria-label="Atenção e memória">
+          <h3>🧠 Atenção & memória</h3>
+          <div class="checklist">
+            <div class="check"><input type="checkbox" id="c13"><label for="c13">Esquecimentos e dificuldade de concentração</label></div>
+            <div class="check"><input type="checkbox" id="c14"><label for="c14">Dificuldade para planejar e decidir</label></div>
+            <div class="check"><input type="checkbox" id="c15"><label for="c15">Lentidão para raciocinar</label></div>
+          </div>
+        </div>
+        <div class="panel" role="region" aria-label="Comportamento e dia a dia">
+          <h3>👣 Movimento & dia a dia</h3>
+          <div class="checklist">
+            <div class="check"><input type="checkbox" id="c16"><label for="c16">Lentidão para se movimentar</label></div>
+            <div class="check"><input type="checkbox" id="c17"><label for="c17">Agitação ou fala diferente</label></div>
+            <div class="check"><input type="checkbox" id="c18"><label for="c18">Higiene piorou / menos cuidado pessoal</label></div>
+            <div class="check"><input type="checkbox" id="c19"><label for="c19">Mais idas a médicos sem causa definida</label></div>
+            <div class="check"><input type="checkbox" id="c20"><label for="c20">Dificuldade nas atividades de rotina</label></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="resultado" aria-live="polite" style="margin-top:14px">
+        <div class="kpi"><span class="dot" aria-hidden="true"></span> <strong><span id="count">0</span> sintomas marcados.</strong></div>
+        <p class="sub">Este checklist <strong>não é diagnóstico</strong>. Se houver vários itens marcados, procure avaliação de saúde.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="limpar">Limpar marcações</button>
+          <button class="btn" data-read="#sintomas">🔊 Ouvir este tópico</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Estilo de vida e prevenção -->
+    <section id="prevencao" aria-labelledby="h2-prev">
+      <h2 id="h2-prev">Estilo de vida & prevenção</h2>
+      <p class="sub">Hábitos simples que protegem a mente e o corpo.</p>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>😴 Sono</h3>
+          <ul>
+            <li>Manter rotina de horários ajuda a evitar dormir mal.</li>
+            <li>Ambiente escuro e tranquilo favorece o descanso.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🍲 Alimentação</h3>
+          <ul>
+            <li>Cuidar da alimentação reduz a perda de apetite.</li>
+            <li>Refeições leves e equilibradas dão energia contra o cansaço.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🚶🏽‍♂️ Atividade física</h3>
+          <ul>
+            <li>Movimentar o corpo ajuda a diminuir apatia e desânimo.</li>
+            <li>Exercícios leves melhoram o humor e a disposição.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🙏🏽 Espiritualidade & propósito</h3>
+          <ul>
+            <li>Ter motivos e metas pessoais protege contra a falta de interesse.</li>
+            <li>A fé ou práticas espirituais aliviam queixas físicas e emocionais.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🤝 Relações sociais</h3>
+          <ul>
+            <li>O convívio reduz a solidão, que pode piorar a depressão sem tristeza.</li>
+            <li>Amigos e família ajudam a enfrentar o cansaço emocional.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🗓️ Rotina de alegria</h3>
+          <ul>
+            <li>Atividades prazerosas despertam interesse e reduzem a apatia.</li>
+            <li>Pequenas metas semanais dão ânimo e esperança.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Onde buscar ajuda -->
+    <section id="ajuda" aria-labelledby="h2-ajuda">
+      <h2 id="h2-ajuda">Onde buscar ajuda</h2>
+      <p class="sub">Se precisar, peça ajuda. Você não está só.</p>
+
+      <div class="help-list">
+        <div class="help-card" role="article" aria-label="Emergência">
+          <div aria-hidden="true" style="font-size:1.7rem">🚨</div>
+          <div>
+            <strong>Emergência imediata</strong>
+            <p class="sub">Risco à vida? Ligue para o serviço de emergência da sua cidade ou vá ao pronto atendimento mais próximo.</p>
+          </div>
+        </div>
+
+        <div class="help-card" role="article" aria-label="CVV 188">
+          <div aria-hidden="true" style="font-size:1.7rem">📞</div>
+          <div>
+            <strong>CVV – Centro de Valorização da Vida</strong>
+            <p class="sub">Telefone <a href="tel:188">188</a> (24h), chat e e-mail em <a href="https://www.cvv.org.br" target="_blank" rel="noopener">cvv.org.br</a>.</p>
+          </div>
+        </div>
+
+        <div class="help-card" role="article" aria-label="SUS 136">
+          <div aria-hidden="true" style="font-size:1.7rem">🏥</div>
+          <div>
+            <strong>SUS – Disque Saúde</strong>
+            <p class="sub">Informações e orientações pelo <a href="tel:136">136</a>. Procure sua <strong>UBS</strong> para avaliação e encaminhamento.</p>
+          </div>
+        </div>
+
+        <div class="help-card" role="article" aria-label="Contatos locais">
+        <div aria-hidden="true" style="font-size:1.7rem">📍</div>
+        <div>
+          <strong>Contatos locais</strong>
+          <ul class="sub" style="list-style-type: none; padding-left: 0; margin: 6px 0 0 0;">
+            <li>1. <strong>CAPS Dr. Rostan Silvestre:</strong> R. Dr. Augusto Cardoso – Jatiúca, Maceió - AL, 57036-170</li>
+            <li>2. <strong>CAPS Sadi Feitosa de Carvalho:</strong> R. Dr. Oswaldo Cruz – Chã de Bebedouro, Maceió - AL, 57018-630</li>
+            <li>3. <strong>CAPS Enfermeira Noraci Pedrosa:</strong> R. Antônio Joaquim de Oliveira, 69 – Jacintinho, Maceió - AL, 57041-176</li>
+            <li>4. <strong>CAPS AD Dr. Everaldo Moreira:</strong> R. Barão José Miguel, 378 – Farol, Maceió - AL, 57055-160</li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Dicas rápidas (accordion) -->
+    <section id="dicas" aria-labelledby="h2-dicas">
+      <h2 id="h2-dicas">Dicas rápidas</h2>
+      <details class="accordion"><summary>🧭 Como diferenciar esquecimento da depressão?</summary>
+        <p>Na depressão, o problema é mais de <strong>atenção e motivação</strong>. Com ajuda e pistas, a memória melhora. Na demência, a memória não melhora com pistas.</p>
+      </details>
+      <details class="accordion" style="margin-top:8px"><summary>🧩 Quando procurar avaliação?</summary>
+        <p>Se os sintomas atrapalham o dia a dia por <strong>duas semanas ou mais</strong>, ou há <strong>pensamentos de morte</strong>, procure o serviço de saúde.</p>
+      </details>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" data-read="#dicas">🔊 Ouvir este tópico</button>
+      </div>
+    </section>
+
+    <footer role="contentinfo">
+      <p>Conteúdo educativo. Não substitui consulta médica. • Manual do Idoso • Feito por discentes do terceiro período de Psicologia • Afya/Centro Universitário UNIMA - AL © 2025</p>
+      <p>
+        Acessibilidade: <span class="pill">A+/A−</span> <span class="pill">🔊 Narração</span> <span class="pill">Alto contraste</span>
+      </p>
+    </footer>
+  </main>
+
+  <!-- Controles flutuantes (play/pause/stop) -->
+  <div class="tts-floating" role="region" aria-label="Controles de narração">
+    <button class="btn" id="play" aria-label="Ler em voz alta">▶️ Ler</button>
+    <button class="btn" id="pause" aria-label="Pausar leitura">⏸️ Pausar</button>
+    <button class="btn" id="stop" aria-label="Parar leitura">⏹️ Parar</button>
+  </div>
+
+  <script>
+    // ===== Preferências salvas =====
+    const getPref = (k, fallback) => { try { return JSON.parse(localStorage.getItem(k)) ?? fallback } catch { return fallback } }
+    const setPref = (k, v) => localStorage.setItem(k, JSON.stringify(v))
+
+    // ===== Controle de fonte =====
+    const clamp = (n, min, max) => Math.min(Math.max(n, min), max)
+    const setFont = (v) => { document.documentElement.style.setProperty('--fz', v + 'px'); setPref('fz', v) }
+    let base = getPref('fz', 18)
+    setFont(base)
+    document.getElementById('increaseFont').addEventListener('click', () => { base = clamp(base + 2, 14, 28); setFont(base) })
+    document.getElementById('decreaseFont').addEventListener('click', () => { base = clamp(base - 2, 14, 28); setFont(base) })
+
+    // ===== Alto contraste =====
+    const contrastBtn = document.getElementById('toggleContrast')
+    const applyContrast = (on) => {
+      contrastBtn.setAttribute('aria-pressed', on)
+      if(on){
+        document.body.style.filter = 'contrast(1.15) saturate(1.05)';
+        document.documentElement.style.setProperty('--bg', '#000000');
+        document.documentElement.style.setProperty('--card', '#0a0a0a');
+        document.documentElement.style.setProperty('--text', '#ffffff');
+      } else {
+        document.body.style.filter = '';
+        document.documentElement.style.removeProperty('--bg');
+        document.documentElement.style.removeProperty('--card');
+        document.documentElement.style.removeProperty('--text');
+      }
+      setPref('contrast', on)
+    }
+    applyContrast(getPref('contrast', false))
+    contrastBtn.addEventListener('click', () => applyContrast(!getPref('contrast', false)))
+
+    // ===== Checklist: contagem =====
+    const boxes = Array.from(document.querySelectorAll('#sintomas input[type="checkbox"]'))
+    const countEl = document.getElementById('count')
+    const updateCount = () => { const n = boxes.filter(b => b.checked).length; countEl.textContent = String(n) }
+    boxes.forEach(b => b.addEventListener('change', updateCount)); updateCount()
+    document.getElementById('limpar').addEventListener('click', () => { boxes.forEach(b => b.checked=false); updateCount() })
+
+    // ===== Narração (Web Speech API) =====
+    const synth = window.speechSynthesis
+    const supportsTTS = !!synth
+    const makeUtter = (text) => { const u = new SpeechSynthesisUtterance(text); u.lang = 'pt-BR'; u.rate = 0.95; u.pitch = 1; u.volume = 1; return u }
+
+    function getCleanText(root){
+      const clone = root.cloneNode(true)
+      // Remover scripts, botões e elementos não textuais
+      clone.querySelectorAll('script, style, button, .controls, .tts-floating, .toolbar').forEach(n=>n.remove())
+      return clone.innerText.replace(/\s+/g,' ').trim()
+    }
+
+    function speakElement(selector){
+      if(!supportsTTS){ alert('Seu navegador não suporta narração automática.'); return }
+      const el = document.querySelector(selector)
+      if(!el){return}
+      synth.cancel()
+      const t = getCleanText(el)
+      const u = makeUtter(t)
+      synth.speak(u)
+    }
+
+    // Botão principal: narrar a página inteira
+    document.getElementById('narrarSite').addEventListener('click', () => speakElement('main'))
+
+    // Botões "Ouvir este tópico"
+    document.querySelectorAll('[data-read]').forEach(btn => btn.addEventListener('click', (e)=>{
+      const sel = e.currentTarget.getAttribute('data-read')
+      speakElement(sel)
+    }))
+
+    // Intro
+    document.getElementById('ouvirSecaoIntro').addEventListener('click', ()=> speakElement('.hero'))
+
+    // Controles flutuantes
+    document.getElementById('play').addEventListener('click', ()=> speakElement('main'))
+    document.getElementById('pause').addEventListener('click', ()=> { if(supportsTTS) synth.pause() })
+    document.getElementById('stop').addEventListener('click', ()=> { if(supportsTTS) synth.cancel() })
+
+    // Acessibilidade: anunciar interações breves
+    const live = document.querySelector('header .toolbar')
+    function announce(msg){ const s = document.createElement('span'); s.className='sr'; s.textContent = msg; live.appendChild(s); setTimeout(()=>s.remove(), 1200) }
+
+    document.getElementById('increaseFont').addEventListener('click', ()=> announce('Letra maior.'))
+    document.getElementById('decreaseFont').addEventListener('click', ()=> announce('Letra menor.'))
+    contrastBtn.addEventListener('click', ()=> announce('Alto contraste alternado.'))
+
+    // Melhor foco no teclado
+    document.querySelectorAll('a, button, input, summary').forEach(el=>{
+      el.addEventListener('focus', ()=> el.style.outline = 'var(--focus)')
+      el.addEventListener('blur',  ()=> el.style.outline = '')
+    })
+  </script>
+</body>
+</html>
